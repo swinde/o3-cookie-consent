@@ -1,0 +1,13 @@
+{
+  "name": "swinde/o3-cookie-consent",
+  "description": "Cookie-Consent-Banner (DSGVO/TTDSG) für O3-Shop",
+  "type": "oxideshop-module",
+  "license": "GPL-3.0-or-later",
+  "require": { "php": ">=8.0" },
+  "autoload": {
+    "psr-4": { "SWinde\\CookieConsent\\": "src/" }
+  },
+  "extra": {
+    "oxideshop": { "target-directory": "swinde/o3-cookie-consent" }
+  }
+}
