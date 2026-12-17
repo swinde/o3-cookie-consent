@@ -75,7 +75,6 @@
     color: #222;
     font: inherit;
     cursor: pointer;
-    max-height: 3rem;
 }
 .o3-cc__btn:hover { background: #e6e6e6; }
 .o3-cc__btn:focus-visible {
@@ -110,8 +109,10 @@
     color: #222;
     text-align: center;
 }
+.o3-cc-embed .o3-cc__btn { flex: 0 0 auto; }
 .o3-cc-embed__title { font-size: 1.1rem; }
 .o3-cc-embed__text { margin: 0; max-width: 40em; font-size: .9rem; line-height: 1.45; }
 .o3-cc-embed__text a { color: inherit; text-decoration: underline; }
 .o3-cc-embed__always { display: flex; align-items: center; gap: 6px; font-size: .875rem; cursor: pointer; }
 .o3-cc-embed__always input { accent-color: var(--o3-cc-primary); }
+
