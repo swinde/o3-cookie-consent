@@ -20,7 +20,7 @@ $aModule = [
         'de' => 'Cookie-Abfrage mit Kategorien (Notwendig, Statistik, Marketing). Skripte lassen sich erst nach Einwilligung laden.',
         'en' => 'Cookie consent with categories (necessary, statistics, marketing). Scripts load only after consent.',
     ],
-    'thumbnail' => 'out/img/logo.png',
+    'thumbnail' => '',
     'version'     => '1.0.0',
     'author'      => 'Steffen Winde',
     'url'         => 'https://winde-ganzig.de',
