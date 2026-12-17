@@ -36,6 +36,7 @@
             necessary: true,
             statistics: !!cats.statistics,
             marketing: !!cats.marketing,
+            media: !!cats.media,
             ts: Math.floor(Date.now() / 1000)
         };
         var maxAge = (cfg.lifetimeDays || 180) * 86400;
@@ -74,12 +75,34 @@
         });
     }
 
+    // Eingebettete Inhalte (YouTube, Google Maps): Platzhalter durch das Original-iframe ersetzen
+    function decodeBase64(value) {
+        var bytes = Uint8Array.from(atob(value), function (c) { return c.charCodeAt(0); });
+        return new TextDecoder('utf-8').decode(bytes);
+    }
+
+    function loadEmbed(box) {
+        var html;
+        try { html = decodeBase64(box.getAttribute('data-o3-embed-html')); } catch (e) { return; }
+        var tpl = document.createElement('template');
+        tpl.innerHTML = html.trim();
+        var node = tpl.content.firstElementChild;
+        if (!node || node.tagName !== 'IFRAME' || !box.parentNode) { return; }
+        box.parentNode.replaceChild(node, box);
+    }
+
+    function loadAllEmbeds() {
+        Array.prototype.forEach.call(document.querySelectorAll('.o3-cc-embed'), loadEmbed);
+    }
+
     function apply(consent, previous) {
         activateScripts(consent);
+        if (consent.media) { loadAllEmbeds(); }
         // Bei Widerruf: Hinweis, dass bereits geladene Skripte einen Reload brauchen
         var revoked = previous && (
             (previous.statistics && !consent.statistics) ||
-            (previous.marketing && !consent.marketing)
+            (previous.marketing && !consent.marketing) ||
+            (previous.media && !consent.media)
         );
         document.dispatchEvent(new CustomEvent('o3-consent-changed', { detail: consent }));
         if (revoked) { location.reload(); }
@@ -127,10 +150,10 @@
         if (!btn) { return; }
         switch (btn.getAttribute('data-o3-action')) {
             case 'all':
-                save({ statistics: !!cfg.statistics, marketing: !!cfg.marketing });
+                save({ statistics: !!cfg.statistics, marketing: !!cfg.marketing, media: !!cfg.media });
                 break;
             case 'necessary':
-                save({ statistics: false, marketing: false });
+                save({ statistics: false, marketing: false, media: false });
                 break;
             case 'save':
                 save(selected());
@@ -148,6 +171,25 @@
         if (e.target.closest('[data-o3-cookie-settings]')) {
             e.preventDefault();
             show();
+        }
+    });
+
+    document.addEventListener('click', function (e) {
+        var button = e.target.closest('[data-o3-embed-load]');
+        if (!button) { return; }
+        var box = button.closest('.o3-cc-embed');
+        if (!box) { return; }
+        var always = box.querySelector('[data-o3-embed-always]');
+        if (always && always.checked) {
+            var current = readCookie() || {};
+            var consent = writeCookie({
+                statistics: !!current.statistics,
+                marketing: !!current.marketing,
+                media: true
+            });
+            apply(consent, current);
+        } else {
+            loadEmbed(box);
         }
     });
 

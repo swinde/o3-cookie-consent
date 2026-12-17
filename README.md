@@ -15,6 +15,7 @@ Repository: https://github.com/swinde/o3-cookie-consent
 - Google Analytics 4, Matomo und Meta Pixel (mit `ViewContent`, `AddToCart`, `Purchase`) direkt über den Admin
 - Testmodus: nichts wird gesendet, die Aufrufe erscheinen in der Browser-Konsole
 - Eigene Skripte lassen sich per Attribut bis zur Einwilligung sperren
+- YouTube-Videos und Google-Maps-Karten (iframes, z. B. in Kategoriebeschreibungen) werden bis zur Einwilligung durch einen Platzhalter ersetzt
 - Übernimmt die Primärfarbe des Themes (`sPrimaryColor`)
 - Deutsch und Englisch
 
@@ -72,7 +73,7 @@ Im Admin unter *Erweiterungen > Module > Cookie-Consent-Banner > Einstellungen*.
 | Allgemein | Cookie-Banner aktiv | Schaltet das gesamte Modul ein oder aus |
 | Allgemein | Gültigkeit der Einwilligung | Tage, höchstens 395 (Standard 180) |
 | Allgemein | URL Datenschutzerklärung, URL Impressum | Links im Banner |
-| Kategorien | „Statistik“, „Marketing“ anbieten | Welche Kategorien im Banner erscheinen |
+| Kategorien | „Statistik“, „Marketing“, „Externe Medien“ anbieten | Welche Kategorien im Banner erscheinen |
 | Menü | Link im Servicemenü anzeigen | Link „Cookie-Einstellungen“ im Footer |
 | Tracking | GA4 Measurement-ID | `G-XXXXXXXXXX`, lädt nach Einwilligung „Statistik“ |
 | Tracking | GA4: IP-Adresse anonymisieren | In GA4 ohne Wirkung, da Google IP-Adressen dort nicht speichert (bleibt aus Kompatibilitätsgründen) |
@@ -104,6 +105,18 @@ Matomo oder Meta. Ersatzfunktionen schreiben die Aufrufe in die Browser-Konsole 
 `Matomo TEST`, `Meta Pixel TEST`). Dafür müssen Platzhalter-IDs eingetragen sein (GA4 z. B. `G-TEST12345`,
 Meta Pixel eine beliebige Ziffernfolge, Matomo eine https-URL und eine Zahl). Vor dem Livegang ausschalten und
 die echten IDs eintragen.
+
+## Externe Medien (YouTube, Google Maps)
+
+Ist die Kategorie „Externe Medien“ aktiv, ersetzt das Modul in der fertigen Seite jedes `<iframe>` von YouTube
+(auch `youtube-nocookie.com`) und Google Maps durch einen Platzhalter mit Hinweis und Button „Inhalt laden“.
+Redakteure müssen CMS-Seiten, Artikel- oder Kategoriebeschreibungen dafür nicht ändern. Der Besucher kann einen
+einzelnen Inhalt laden oder mit „Externe Medien immer laden“ die Kategorie freigeben; wer sie im Banner erlaubt hat,
+sieht die Inhalte sofort. Das Original-iframe steckt im Platzhalter und wird erst nach der Freigabe eingesetzt.
+
+Nicht erfasst werden Karten, die per JavaScript-API geladen werden, und andere Anbieter. Solche Skripte lassen sich
+wie unten beschrieben mit `data-o3-consent="media"` sperren. Ist die Kategorie in den Einstellungen abgeschaltet,
+bleiben alle iframes unverändert.
 
 ## Eigene Skripte sperren
 
@@ -139,14 +152,17 @@ Das Modul hängt sich an zwei Template-Blöcke des Standardthemes, siehe `metada
 - `base_js` in `layout/base.tpl`: Banner, Skripte und Tracking
 - `footer_services_items` in `widget/footer/services.tpl`: Link im Servicemenü
 
+Zusätzlich erweitert das Modul die Klasse `OxidEsales\Eshop\Core\Output`, um iframes von YouTube und Google Maps in
+der fertigen Seite zu ersetzen. Das ist unabhängig vom Theme.
+
 Hat ein eigenes Theme diese Templates oder Blöcke nicht, `template` und `block` in `metadata.php` anpassen.
 
 ## Datenschutz
 
 - Das Modul speichert ein eigenes Cookie `o3_cookie_consent` (Auswahl, Zeitpunkt, Version). Es ist notwendig
   und enthält kein Tracking.
-- Textentwürfe für die Datenschutzerklärung liegen in `docs/datenschutz/`: `ga4.md`, `meta-pixel.md` und
-  `matomo.md`. Sie sind keine Rechtsberatung und müssen an den eigenen Betrieb angepasst werden.
+- Textentwürfe für die Datenschutzerklärung liegen in `docs/datenschutz/`: `cookie-consent.md` (Banner, immer
+  verwenden), `ga4.md`, `meta-pixel.md`, `matomo.md` und `youtube-maps.md`. Sie sind keine Rechtsberatung und müssen an den eigenen Betrieb angepasst werden.
 - Der Nachweis der Einwilligung liegt nur im Cookie im Browser, auf dem Server wird nichts protokolliert.
 - Ob die Einbindung rechtlich ausreicht, mit der Datenschutzberatung klären.
 
@@ -159,6 +175,9 @@ Hat ein eigenes Theme diese Templates oder Blöcke nicht, `template` und `block`
 - Füllt ein Theme den Warenkorb per AJAX, erscheint `AddToCart` erst beim nächsten vollständigen Seitenaufruf.
 - Ereignisse für die Seite, auf der die Einwilligung erst erteilt wird, fehlen. Sie gelten ab dem nächsten
   Seitenaufruf.
+- Externe Medien: Nur `<iframe>`-Einbettungen von YouTube und Google Maps werden ersetzt. Erst per JavaScript
+  erzeugte iframes und andere Anbieter (Vimeo, OpenStreetMap usw.) sind nicht erfasst. Der Austausch wurde nicht in
+  allen Themes geprüft; findet der Filter etwas Unerwartetes, bleibt die Seite unverändert.
 
 ## Hinweis zur Entstehung
 

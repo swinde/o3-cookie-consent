@@ -27,5 +27,6 @@ $aLang = [
     'SHOP_MODULE_ccTestMode'               => 'Testmodus (GA4, Matomo, Meta Pixel): nichts wird gesendet, Aufrufe erscheinen in der Browser-Konsole',
     'SHOP_MODULE_ccMatomoUrl'              => 'Matomo-URL (https://, Adresse deiner Matomo-Installation)',
     'SHOP_MODULE_ccMatomoSiteId'           => 'Matomo Site-ID (nur Ziffern)',
+    'SHOP_MODULE_ccMedia'                  => 'Kategorie "Externe Medien" anbieten (YouTube, Google Maps)',
     'SHOP_MODULE_ccMarketing'              => 'Kategorie "Marketing" anbieten',
 ];

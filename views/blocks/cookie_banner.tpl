@@ -58,6 +58,19 @@
                     </div>
                 </div>
                 [{/if}]
+                [{if $ccCfg.media}]
+                <div class="o3-cc__catwrap">
+                    <label class="o3-cc__cat">
+                        <input type="checkbox" data-o3-cat="media">
+                        <span><strong>[{oxmultilang ident="CC_CAT_MEDIA"}]</strong><br>[{oxmultilang ident="CC_CAT_MEDIA_DESC"}]</span>
+                    </label>
+                    <button type="button" class="o3-cc__info" data-o3-info="o3-cc-info-media" aria-expanded="false" aria-controls="o3-cc-info-media" aria-label="[{oxmultilang ident="CC_INFO_LABEL"}]"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+                    <div class="o3-cc__infotext" id="o3-cc-info-media" hidden>
+                        [{oxmultilang ident="CC_INFO_MEDIA"}]
+                        <a href="[{$ccCfg.privacyUrl|escape}]">[{oxmultilang ident="CC_INFO_MORE"}]</a>
+                    </div>
+                </div>
+                [{/if}]
             </div>
 
             <div class="o3-cc__buttons">

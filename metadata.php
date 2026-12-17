@@ -1,12 +1,4 @@
 <?php
-/**
-*  Copyright © Internetservice. All rights reserved.
-*  See LICENSE file for license details.
-*/
-use OxidEsales\Eshop\Core\ViewConfig;
-use OxidEsales\Eshop\Application\Component\BasketComponent;
-use SWinde\CookieConsent\Core\ViewConfig as CookieConsentConfig;
-use SWinde\CookieConsent\Component\BasketComponent as CookieConsentBasketComponent;
 
 $sMetadataVersion = '2.1';
 
@@ -20,15 +12,18 @@ $aModule = [
         'de' => 'Cookie-Abfrage mit Kategorien (Notwendig, Statistik, Marketing). Skripte lassen sich erst nach Einwilligung laden.',
         'en' => 'Cookie consent with categories (necessary, statistics, marketing). Scripts load only after consent.',
     ],
-    'thumbnail' => '',
     'version'     => '1.0.0',
     'author'      => 'Steffen Winde',
     'url'         => 'https://winde-ganzig.de',
     'email'       => 'inserv@winde-ganzig.de',
 
     'extend'      => [
-        ViewConfig::class  => CookieConsentConfig::class,
-        BasketComponent::class => CookieConsentBasketComponent::class,
+        \OxidEsales\Eshop\Core\ViewConfig::class
+            => \SWinde\CookieConsent\Core\ViewConfig::class,
+        \OxidEsales\Eshop\Application\Component\BasketComponent::class
+            => \SWinde\CookieConsent\Component\BasketComponent::class,
+        \OxidEsales\Eshop\Core\Output::class
+            => \SWinde\CookieConsent\Core\Output::class,
     ],
 
     'blocks'      => [
@@ -53,6 +48,7 @@ $aModule = [
         ['group' => 'cc_menu', 'name' => 'ccMenuLink',     'type' => 'bool', 'value' => true],
         ['group' => 'cc_categories', 'name' => 'ccStatistics', 'type' => 'bool', 'value' => true],
         ['group' => 'cc_categories', 'name' => 'ccMarketing',  'type' => 'bool', 'value' => true],
+        ['group' => 'cc_categories', 'name' => 'ccMedia',      'type' => 'bool', 'value' => true],
         ['group' => 'cc_tracking', 'name' => 'ccGa4Id',        'type' => 'str',  'value' => ''],
         ['group' => 'cc_tracking', 'name' => 'ccGa4Anonymize', 'type' => 'bool', 'value' => true],
         ['group' => 'cc_tracking', 'name' => 'ccMatomoUrl',    'type' => 'str',  'value' => ''],

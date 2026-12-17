@@ -15,6 +15,7 @@ Repository: https://github.com/swinde/o3-cookie-consent
 - Google Analytics 4, Matomo and Meta Pixel (with `ViewContent`, `AddToCart`, `Purchase`) configured in the admin
 - Test mode: nothing is sent, calls appear in the browser console
 - Your own scripts can be blocked until consent with a simple attribute
+- YouTube videos and Google Maps (iframes, e.g. in category descriptions) are replaced by a placeholder until consent
 - Uses the theme's primary colour (`sPrimaryColor`)
 - German and English
 
@@ -71,7 +72,7 @@ In the admin under *Extensions > Modules > Cookie consent banner > Settings*.
 | General | Cookie banner active | Turns the whole module on or off |
 | General | Consent lifetime | Days, at most 395 (default 180) |
 | General | Privacy policy URL, imprint URL | Links shown in the banner |
-| Categories | Offer "Statistics" / "Marketing" | Which categories appear in the banner |
+| Categories | Offer "Statistics" / "Marketing" / "External media" | Which categories appear in the banner |
 | Menu | Show link in service menu | "Cookie settings" link in the footer |
 | Tracking | GA4 measurement ID | `G-XXXXXXXXXX`, loads after "Statistics" consent |
 | Tracking | GA4: anonymize IP address | Has no effect in GA4 because Google does not store IPs there (kept for compatibility) |
@@ -100,6 +101,18 @@ With "Test mode" on, GA4, Matomo and the Meta Pixel are not loaded and nothing i
 Replacement functions write the calls to the browser console (filters: `GA4 TEST`, `Matomo TEST`,
 `Meta Pixel TEST`). Placeholder IDs must be entered for this (e.g. `G-TEST12345` for GA4, any string of digits for
 the Meta Pixel, an https URL and a number for Matomo). Switch it off and enter the real IDs before going live.
+
+## External media (YouTube, Google Maps)
+
+With the "External media" category active, the module replaces every `<iframe>` from YouTube (also
+`youtube-nocookie.com`) and Google Maps in the rendered page with a placeholder that has a notice and a
+"Load content" button. Editors do not have to change CMS pages or product or category descriptions. A visitor can
+load a single item or release the category with "Always load external media"; anyone who allowed it in the banner
+sees the content right away. The original iframe is kept inside the placeholder and inserted only after release.
+
+Maps loaded through the JavaScript API and other providers are not covered. Block such scripts with
+`data-o3-consent="media"` as described below. If the category is switched off in the settings, all iframes stay
+unchanged.
 
 ## Blocking your own scripts
 
@@ -135,13 +148,16 @@ The module hooks into two template blocks of the default theme, see `metadata.ph
 - `base_js` in `layout/base.tpl`: banner, scripts and tracking
 - `footer_services_items` in `widget/footer/services.tpl`: link in the service menu
 
+In addition the module extends the class `OxidEsales\Eshop\Core\Output` to replace YouTube and Google Maps iframes
+in the rendered page. This does not depend on the theme.
+
 If a custom theme lacks these templates or blocks, adjust `template` and `block` in `metadata.php`.
 
 ## Privacy
 
 - The module stores its own cookie `o3_cookie_consent` (choice, time, version). It is necessary and contains no
   tracking.
-- Draft texts for your privacy policy are in `docs/datenschutz/` (`ga4.md`, `meta-pixel.md`, `matomo.md`). They are
+- Draft texts for your privacy policy are in `docs/datenschutz/` (`cookie-consent.md` for the banner, always needed; `ga4.md`, `meta-pixel.md`, `matomo.md`, `youtube-maps.md`). They are
   written in German for German law, are not legal advice and must be adapted to your business.
 - Proof of consent is kept only in the browser cookie; nothing is logged on the server.
 - Ask your data protection advisor whether the setup is legally sufficient for you.
@@ -154,6 +170,9 @@ If a custom theme lacks these templates or blocks, adjust `template` and `block`
   basket are not reported.
 - If a theme fills the basket via AJAX, `AddToCart` appears only on the next full page load.
 - Events on the page where consent is first given are missing; tracking applies from the next page load.
+- External media: only `<iframe>` embeds from YouTube and Google Maps are replaced. Iframes created later by
+  JavaScript and other providers (Vimeo, OpenStreetMap, etc.) are not covered. The replacement has not been checked in
+  every theme; if the filter finds something unexpected, the page stays unchanged.
 
 ## How this module was made
 

@@ -37,6 +37,7 @@ class ViewConfig extends ViewConfig_parent
             'imprintUrl'   => (string) $config->getConfigParam('ccImprintUrl'),
             'statistics'   => (bool) $config->getConfigParam('ccStatistics'),
             'marketing'    => (bool) $config->getConfigParam('ccMarketing'),
+            'media'        => (bool) $config->getConfigParam('ccMedia'),
             'version'      => 1,
         ];
     }
