@@ -1,4 +1,12 @@
 <?php
+/**
+*  Copyright © Internetservice. All rights reserved.
+*  See LICENSE file for license details.
+*/
+use OxidEsales\Eshop\Core\ViewConfig;
+use OxidEsales\Eshop\Application\Component\BasketComponent;
+use SWinde\CookieConsent\Core\ViewConfig as CookieConsentConfig;
+use SWinde\CookieConsent\Component\BasketComponent as CookieConsentBasketComponent;
 
 $sMetadataVersion = '2.1';
 
@@ -19,10 +27,8 @@ $aModule = [
     'email'       => 'inserv@winde-ganzig.de',
 
     'extend'      => [
-        \OxidEsales\Eshop\Core\ViewConfig::class
-            => \SWinde\CookieConsent\Core\ViewConfig::class,
-        \OxidEsales\Eshop\Application\Component\BasketComponent::class
-            => \SWinde\CookieConsent\Component\BasketComponent::class,
+        ViewConfig::class  => CookieConsentConfig::class,
+        BasketComponent::class => CookieConsentBasketComponent::class,
     ],
 
     'blocks'      => [
