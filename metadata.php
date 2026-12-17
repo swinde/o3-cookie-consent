@@ -12,7 +12,7 @@ $aModule = [
         'de' => 'Cookie-Abfrage mit Kategorien (Notwendig, Statistik, Marketing). Skripte lassen sich erst nach Einwilligung laden.',
         'en' => 'Cookie consent with categories (necessary, statistics, marketing). Scripts load only after consent.',
     ],
-    'version'     => '1.1.0',
+    'version'     => '1.1.1',
     'author'      => 'Steffen Winde',
     'url'         => 'https://winde-ganzig.de',
     'email'       => 'inserv@winde-ganzig.de',
